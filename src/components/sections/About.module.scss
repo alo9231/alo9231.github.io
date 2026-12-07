@@ -1,11 +1,15 @@
 @use '@/styles/variables' as *;
 @use '@/styles/mixins' as *;
 
-// 레이어마다 속도가 다른 산 실루엣 (SVG를 data URI로 사용)
-$hill-back: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 200'%3E%3Cpath d='M0 200 L0 120 Q100 40 200 110 T400 90 T600 120 T800 80 L800 200Z' fill='%23a9b8e8'/%3E%3C/svg%3E";
-$hill-mid: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 200'%3E%3Cpath d='M0 200 L0 140 Q150 60 300 130 T600 120 L600 200Z' fill='%236f86d6'/%3E%3C/svg%3E";
-$hill-front: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 200'%3E%3Cpath d='M0 200 L0 160 Q100 110 200 160 T400 150 L400 200Z' fill='%234246ce'/%3E%3C/svg%3E";
-$cloud: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 120'%3E%3Cg fill='%23ffffff' opacity='.85'%3E%3Cellipse cx='70' cy='60' rx='45' ry='22'/%3E%3Cellipse cx='105' cy='48' rx='35' ry='26'/%3E%3Cellipse cx='230' cy='30' rx='30' ry='14'/%3E%3C/g%3E%3C/svg%3E";
+// 레이어마다 속도가 다른 숲 그림 (원본 이미지는 외부 서버에 있음)
+$forest-base: 'https://78.media.tumblr.com';
+$forest: (
+  '#{$forest-base}/cae86e76225a25b17332dfc9cf8b1121/tumblr_p7n8kqHMuD1uy4lhuo1_540.png',
+  '#{$forest-base}/66445d34fe560351d474af69ef3f2fb0/tumblr_p7n908E1Jb1uy4lhuo1_1280.png',
+  '#{$forest-base}/8cd0a12b7d9d5ba2c7d26f42c25de99f/tumblr_p7n8kqHMuD1uy4lhuo2_1280.png',
+  '#{$forest-base}/5ecb41b654f4e8878f59445b948ede50/tumblr_p7n8on19cV1uy4lhuo1_1280.png',
+  '#{$forest-base}/28bd9a2522fbf8981d680317ccbf4282/tumblr_p7n8kqHMuD1uy4lhuo3_1280.png'
+);
 
 .about {
   display: flex;
@@ -37,19 +41,26 @@ $cloud: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0
 
 .parallax {
   height: 100%;
-  background-color: #dbe4ff;
-  background-image: url($cloud), url($hill-front), url($hill-mid), url($hill-back);
+  background-color: hsl(200deg 40% 30% / 40%);
+  background-image:
+    url(nth($forest, 1)),
+    url(nth($forest, 2)),
+    url(nth($forest, 3)),
+    url(nth($forest, 4)),
+    url(nth($forest, 5));
   background-repeat: repeat-x;
   background-position:
-    0 15%,
+    0 20%,
     0 100%,
+    0 50%,
     0 100%,
-    0 100%;
+    0 0;
   background-size:
-    300px 120px,
-    400px 90px,
-    600px 160px,
-    800px 220px;
+    2500px,
+    800px,
+    500px 200px,
+    1000px,
+    400px 260px;
   animation: para 50s linear infinite;
 }
 
@@ -173,9 +184,10 @@ $cloud: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0
 @keyframes para {
   to {
     background-position:
-      -1200px 15%,
-      -2000px 100%,
-      -1200px 100%,
-      -800px 100%;
+      -5000px 20%,
+      -800px 95%,
+      500px 50%,
+      1000px 100%,
+      400px 0;
   }
 }
