@@ -1,0 +1,210 @@
+@use '@/styles/variables' as *;
+@use '@/styles/mixins' as *;
+
+.contact {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 80vh;
+  overflow: hidden;
+  isolation: isolate;
+
+  @include down(md) {
+    min-height: calc(100vh - 60px);
+  }
+}
+
+.inner {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.title {
+  margin-top: 100px;
+  overflow: hidden;
+  font-family: $font-montserrat;
+  font-size: 3rem;
+  font-weight: 700;
+
+  @include down(lg) {
+    margin-top: 50px;
+    font-size: 40px;
+  }
+}
+
+.letter {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(20px);
+
+  .contact[data-active='true'] & {
+    animation: slide-up 1s forwards;
+    animation-delay: calc(0.1s * (var(--i) + 1));
+  }
+}
+
+.email {
+  display: flex;
+  padding-top: 50px;
+  font-family: $font-poppins;
+  font-size: 40px;
+  font-weight: 700;
+
+  span {
+    display: inline-block;
+  }
+  .contact[data-active='true'] & span {
+    animation: bounce 0.5s ease;
+    animation-delay: calc(0.05s * var(--i));
+  }
+
+  @include down(lg) {
+    font-size: 30px;
+  }
+  @include down(sm) {
+    font-size: 24px;
+  }
+}
+
+.discover {
+  position: relative;
+  display: inline-block;
+  width: 12rem;
+  margin-top: 50px;
+
+  &:hover,
+  &:focus-visible {
+    .circle {
+      width: 100%;
+    }
+    .arrow {
+      background: $color-yellow;
+      transform: translate(1rem, 0);
+    }
+    .buttonText {
+      color: $color-yellow;
+    }
+  }
+}
+
+.circle {
+  position: relative;
+  display: block;
+  width: 3rem;
+  height: 3rem;
+  background: $color-navy;
+  border-radius: 1.625rem;
+  transition: width 0.3s ease-in-out;
+}
+
+.arrow {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0.625rem;
+  width: 1.125rem;
+  height: 0.125rem;
+  margin: auto;
+  background: none;
+  transition: all 450ms $ease-swift;
+
+  &::before {
+    position: absolute;
+    top: -0.25rem;
+    right: 0.0625rem;
+    width: 0.625rem;
+    height: 0.625rem;
+    content: '';
+    border-top: 0.125rem solid $color-yellow;
+    border-right: 0.125rem solid $color-yellow;
+    transform: rotate(45deg);
+  }
+}
+
+.buttonText {
+  position: absolute;
+  inset: 0;
+  margin-left: 1.85rem;
+  padding: 0.75rem 0;
+  font-weight: 700;
+  line-height: 1.618;
+  color: $color-navy;
+  letter-spacing: 0.05rem;
+  transition: all 450ms $ease-swift;
+}
+
+.bubble {
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+  opacity: 0.7;
+  will-change: transform;
+  transition: transform 0.5s cubic-bezier(0.1, 0.5, 0.2, 1);
+}
+.bubble1 {
+  top: -26%;
+  left: 14%;
+  width: 400px;
+  height: 400px;
+  background-color: rgb(255 100 100 / 42%);
+}
+.bubble2 {
+  top: 4%;
+  right: -10%;
+  width: 500px;
+  height: 500px;
+  background-color: rgb(55 209 196 / 28%);
+  transition-delay: 0.1s;
+}
+.bubble3 {
+  bottom: -10%;
+  left: -4%;
+  width: 400px;
+  height: 400px;
+  background-color: #ff90286b;
+  transition-delay: 0.2s;
+}
+.bubble4 {
+  right: 20%;
+  bottom: -35%;
+  width: 500px;
+  height: 500px;
+  background-color: rgb(100 53 209 / 39%);
+  transition-delay: 0.2s;
+}
+
+@include down(md) {
+  .bubble1 { left: -38%; }
+  .bubble2 { right: -60%; }
+  .bubble3 { left: -41%; }
+  .bubble4 { right: -29%; bottom: -32%; width: 400px; height: 400px; }
+}
+@include down(sm) {
+  .bubble1 { left: -45%; width: 300px; height: 300px; }
+  .bubble2 { width: 300px; height: 300px; }
+  .bubble3 { bottom: -16%; left: -37%; width: 300px; height: 300px; }
+  .bubble4 { bottom: -14%; width: 300px; height: 300px; }
+}
+
+@keyframes slide-up {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}

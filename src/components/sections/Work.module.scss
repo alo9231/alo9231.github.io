@@ -1,0 +1,43 @@
+@use '@/styles/variables' as *;
+@use '@/styles/mixins' as *;
+
+.work {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-bottom: 150px;
+  overflow: hidden;
+  isolation: isolate;
+
+  @include down(lg) {
+    padding-bottom: 80px;
+  }
+  @include down(md) {
+    padding-bottom: 50px;
+  }
+}
+
+.fill {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: hsl(189deg 31% 59% / 13%);
+  opacity: 0.3;
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.inner {
+  width: 100%;
+  max-width: $inner-max;
+  padding: 0 10px;
+}
+
+.list {
+  margin-top: 80px;
+
+  @include down(md) {
+    margin-top: 40px;
+  }
+}

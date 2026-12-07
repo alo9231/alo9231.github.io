@@ -1,0 +1,31 @@
+@use '@/styles/variables' as *;
+@use '@/styles/mixins' as *;
+
+// 본문(z-index 2)이 위로 걷히면서 드러나는 sticky 푸터
+.footer {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 300px;
+  text-align: center;
+  background-color: $color-footer;
+
+  @include down(md) {
+    height: 250px;
+  }
+}
+
+.text {
+  color: #666;
+  line-height: 1.5;
+  & + & {
+    padding-top: 6px;
+  }
+}
+
+.cat {
+  margin: 12px auto 0;
+}

@@ -1,0 +1,203 @@
+@use '@/styles/variables' as *;
+@use '@/styles/mixins' as *;
+
+// 지그재그 배치를 위한 카드별 여백 (4개 주기로 반복)
+$offsets: (50px, 0, 100px, 50px);
+
+.item {
+  display: flex;
+  width: 100%;
+  padding-bottom: 120px;
+  opacity: 0;
+  transform: translateY(30px);
+  transition:
+    opacity 0.6s ease-out,
+    transform 0.6s ease-out;
+
+  &[data-active='true'] {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  &[data-align='right'] {
+    justify-content: flex-end;
+  }
+
+  @for $i from 1 through 4 {
+    &:nth-child(4n + #{$i}) .card {
+      @if $i % 2 == 1 {
+        margin-left: nth($offsets, $i);
+      } @else {
+        margin-right: nth($offsets, $i);
+      }
+    }
+  }
+
+  @include down(lg) {
+    padding-bottom: 100px;
+  }
+  @include down(md) {
+    padding-bottom: 60px;
+    &[data-align='right'] {
+      justify-content: flex-start;
+    }
+    &:nth-child(n) .card {
+      margin: 0 5%;
+    }
+  }
+}
+
+.card {
+  position: relative;
+  width: 55%;
+
+  // 카드 뒤에 살짝 비치는 유리 판
+  &::after {
+    position: absolute;
+    top: 20%;
+    left: 30px;
+    z-index: -1;
+    width: 100%;
+    height: 90%;
+    pointer-events: none;
+    content: '';
+    background-color: hsl(0deg 0% 92% / 50%);
+    backdrop-filter: blur(1.2px);
+    border-radius: 2rem;
+    transition: background-color 0.3s;
+  }
+  .item[data-active='true'] &::after {
+    background-color: hsl(230deg 24% 51% / 24%);
+    box-shadow: 3px 3px 10px 0 rgb(47 46 44 / 7%);
+  }
+
+  @include down(lg) {
+    width: 80%;
+  }
+  @include down(md) {
+    width: 90%;
+  }
+}
+
+.thumb {
+  overflow: hidden;
+  border: 1px solid #eee;
+  border-radius: 2rem;
+
+  img {
+    width: 100%;
+    height: auto;
+    transition: transform 0.6s ease;
+  }
+  a:hover img {
+    transform: scale(1.03);
+  }
+  .item[data-active='true'] & {
+    box-shadow: 3px 3px 10px 0 rgb(47 46 44 / 7%);
+  }
+}
+
+.body {
+  padding: 0 10px 10px;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding-top: 20px;
+}
+
+.title {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.3;
+
+  @include down(lg) {
+    font-size: 22px;
+  }
+  @include down(sm) {
+    font-size: 18px;
+  }
+}
+
+.year {
+  flex-shrink: 0;
+  font-size: 18px;
+}
+
+.highlight {
+  padding-top: 12px;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: #333;
+  word-break: keep-all;
+
+  @include down(md) {
+    font-size: 15px;
+  }
+}
+
+.skills {
+  padding-top: 12px;
+  font-size: 18px;
+  line-height: 2;
+  color: $color-muted;
+
+  @include down(md) {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+}
+
+.skill:not(:last-of-type)::after {
+  display: inline-block;
+  width: 1px;
+  height: 12px;
+  margin: 3px 5px 0 10px;
+  content: '';
+  background-color: #ccc;
+  transform: skew(-15deg, -15deg);
+}
+
+.note {
+  display: inline-block;
+  margin-left: 8px;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 15px;
+  font-size: 18px;
+
+  @include down(md) {
+    font-size: 15px;
+  }
+}
+
+.org {
+  margin-right: 4px;
+  white-space: nowrap;
+
+  &[data-kind='personal'] {
+    color: $color-primary;
+  }
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  background-color: #fff;
+  border: 1px solid #bbb;
+  border-radius: 10px;
+  transition: box-shadow 0.5s ease-out;
+
+  &:hover {
+    box-shadow: 3px 3px 10px 0 rgb(47 46 44 / 18%);
+  }
+}

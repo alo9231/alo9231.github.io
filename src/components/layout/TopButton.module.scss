@@ -1,0 +1,34 @@
+@use '@/styles/mixins' as *;
+
+.button {
+  position: fixed;
+  right: 30px;
+  bottom: 30px;
+  z-index: 100;
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  background: #333 url('/images/ico_top.png') no-repeat center / 26px auto;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.5s ease-in-out,
+    visibility 0.5s;
+
+  &[data-visible='true'] {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  @include down(md) {
+    right: 20px;
+    width: 55px;
+    height: 55px;
+    background-size: 20px;
+  }
+  @include down(sm) {
+    bottom: 25px;
+    width: 45px;
+    height: 45px;
+  }
+}

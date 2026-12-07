@@ -1,0 +1,106 @@
+@use '@/styles/variables' as *;
+@use '@/styles/mixins' as *;
+
+.header {
+  --header-h-shrink: #{$header-h-shrink};
+  position: fixed;
+  top: 0;
+  z-index: 22;
+  width: 100%;
+  height: $header-h;
+  background: #fff;
+  box-shadow: 3px 3px 10px 0 rgb(47 46 44 / 7%);
+  transition:
+    height 0.3s ease-in-out,
+    background-color 0.3s ease-in-out;
+
+  &[data-shrink='true'] {
+    height: $header-h-shrink;
+    background: rgb(255 255 255 / 62%);
+    backdrop-filter: blur(5px);
+
+    .link {
+      font-size: 16px;
+    }
+  }
+
+  @include down(sm) {
+    --header-h-shrink: 80px;
+    height: 100px;
+    &[data-shrink='true'] {
+      height: 80px;
+    }
+  }
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: $inner-max;
+  height: 100%;
+  margin: 0 auto;
+
+  @include down(xl) {
+    padding: 0 10px;
+  }
+  @include down(sm) {
+    flex-direction: column;
+    justify-content: center;
+    gap: 10px;
+  }
+}
+
+.logo {
+  font-family: $font-sign;
+  font-size: 23px;
+  white-space: nowrap;
+}
+
+.nav {
+  display: flex;
+  justify-content: flex-end;
+  flex: 1;
+  @include down(sm) {
+    flex: none;
+    justify-content: center;
+  }
+}
+
+.menu {
+  display: flex;
+
+  li:not(:last-child) .link {
+    padding-right: 105px;
+    @include down(lg) {
+      padding-right: 50px;
+    }
+    @include down(md) {
+      padding-right: 20px;
+    }
+  }
+}
+
+.link {
+  display: block;
+  font-size: 24px;
+  font-weight: 700;
+  opacity: 0.5;
+  transition: all 0.3s ease-in-out;
+
+  &:hover,
+  &[aria-current] {
+    opacity: 1;
+  }
+  &[aria-current] {
+    color: $color-accent;
+  }
+
+  @include down(lg) {
+    font-size: 20px;
+  }
+  @include down(md) {
+    font-size: 16px;
+  }
+}

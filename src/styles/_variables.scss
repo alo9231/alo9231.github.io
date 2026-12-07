@@ -1,0 +1,25 @@
+// 색상
+$color-text: #000;
+$color-muted: #808080;
+$color-line: #d9d9d9;
+$color-primary: #4246ce;
+$color-accent: #0087ff;
+$color-point: #4a6ed9;
+$color-navy: #0c2461;
+$color-yellow: #fad390;
+$color-selection: #8cb8fa;
+$color-footer: #d1d8f6;
+
+// 폰트 (next/font가 만든 CSS 변수)
+$font-base: var(--font-pretendard), sans-serif;
+$font-montserrat: var(--font-montserrat), sans-serif;
+$font-poppins: var(--font-poppins), sans-serif;
+$font-sign: var(--font-alexbrush), cursive;
+
+// 레이아웃
+$header-h: 150px;
+$header-h-shrink: 60px;
+$inner-max: 1440px;
+
+$ease-soft: cubic-bezier(0.1, 0.5, 0.5, 1);
+$ease-swift: cubic-bezier(0.6, 0, 0.075, 1);

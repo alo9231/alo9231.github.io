@@ -1,0 +1,16 @@
+@use '@/styles/variables' as *;
+@use '@/styles/mixins' as *;
+
+// 콘텐츠가 sticky 푸터 위를 덮으며 올라가는 구조라 배경색이 꼭 필요합니다.
+.main {
+  position: relative;
+  z-index: 2;
+  min-height: 100vh;
+  padding-top: $header-h;
+  background-color: #fff;
+  box-shadow: 3px 3px 10px 0 rgb(47 46 44 / 7%);
+
+  @include down(sm) {
+    padding-top: 100px;
+  }
+}

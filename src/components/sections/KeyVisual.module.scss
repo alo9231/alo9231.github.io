@@ -1,0 +1,92 @@
+@use '@/styles/variables' as *;
+@use '@/styles/mixins' as *;
+
+.kv {
+  position: relative;
+  width: 100%;
+  background: #fff;
+  overflow-x: clip;
+}
+
+// 400vh 동안 화면에 고정된 채로 스크롤 진행도에 맞춰 애니메이션이 재생됩니다.
+.container {
+  position: relative;
+  height: 400vh;
+}
+
+.sticky {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.belt {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 5;
+  width: 130vw;
+  height: 120vh;
+  max-width: none;
+  transform: translate(-50%, -50%);
+}
+
+.beltText {
+  font-family: $font-montserrat;
+  font-size: 28px;
+  font-weight: 700;
+  fill: #000;
+}
+
+.zoom {
+  position: relative;
+  z-index: 10;
+  width: 600px;
+  height: 400px;
+  overflow: hidden;
+  background: #000;
+  border-radius: 20px;
+
+  img {
+    object-fit: cover;
+    opacity: 0.8;
+  }
+
+  @include down(md) {
+    width: 300px;
+    height: 300px;
+  }
+}
+
+.merge {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  font-family: $font-montserrat;
+  font-size: 13vw;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+// 시작 위치: 화면 바깥 대각선
+.for,
+.better {
+  position: absolute;
+  color: $color-point;
+  white-space: nowrap;
+}
+.for {
+  transform: translate(-55vw, 45vh);
+}
+.better {
+  transform: translate(55vw, -45vh);
+}

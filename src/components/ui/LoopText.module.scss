@@ -1,0 +1,35 @@
+@use '@/styles/mixins' as *;
+
+.wrap {
+  position: relative;
+  overflow: hidden;
+  font-size: 173px;
+  font-weight: 700;
+
+  @include down(xl) {
+    font-size: 120px;
+  }
+  @include down(lg) {
+    font-size: 60px;
+  }
+  @include down(md) {
+    padding-top: 40px;
+    font-size: 40px;
+  }
+}
+
+.track {
+  position: relative;
+  display: inline-flex;
+  white-space: nowrap;
+  will-change: transform;
+}
+
+.item {
+  white-space: pre;
+}
+
+.clone {
+  position: absolute;
+  left: 100%;
+}

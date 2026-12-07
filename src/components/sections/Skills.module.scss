@@ -1,0 +1,98 @@
+@use '@/styles/variables' as *;
+@use '@/styles/mixins' as *;
+
+// 섹션이 화면에 들어오면 80% → 100% 너비로 커집니다.
+.skills {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 80%;
+  margin: 0 auto;
+  transition: width 0.5s ease-out;
+
+  &[data-active='true'] {
+    width: 100%;
+  }
+}
+
+.board {
+  width: 100%;
+  margin-top: 80px;
+  font-family: $font-poppins;
+  font-weight: 700;
+  background-color: #0d0d0d;
+
+  @include down(md) {
+    margin-top: 40px;
+  }
+}
+
+.row {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+  font-size: 10vw;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  color: rgb(182 182 182 / 20%);
+  border-bottom: 1px solid #2f2b28;
+  // 스크롤 위치에 따라 글자가 왼쪽부터 칠해지는 효과 (지원 브라우저에서만)
+  background: linear-gradient(to right, #3b2525, #b6b6b6) no-repeat;
+  background-clip: text;
+  -webkit-background-clip: text;
+  background-size: 0%;
+  animation: reveal linear forwards;
+  animation-timeline: view();
+  animation-range: entry 100% cover 50%;
+
+  &:focus-visible {
+    outline-offset: -3px;
+  }
+
+  // 마우스를 올리거나 키보드로 포커스하면 위아래로 열리는 파란 판
+  &:hover .detail,
+  &:focus-visible .detail {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+.detail {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  padding: 0 0.5em;
+  font-size: 3.2vw;
+  color: #0d0d0d;
+  background-color: $color-primary;
+  clip-path: polygon(0 50%, 100% 50%, 100% 50%, 0 50%);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    clip-path 0.4s $ease-soft,
+    opacity 0.4s $ease-soft,
+    visibility 0.4s $ease-soft;
+
+  // 모바일은 hover가 없으므로 기술 설명을 이름 아래에 바로 보여줍니다.
+  @include down(md) {
+    position: static;
+    padding: 6px 0 12px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #b6b6b6;
+    background: none;
+    clip-path: none;
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+@keyframes reveal {
+  to {
+    background-size: 100%;
+  }
+}
