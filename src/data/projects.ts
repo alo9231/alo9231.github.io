@@ -8,6 +8,18 @@ const GH = 'https://github.com/alo9231';
  */
 export const PROJECTS: Project[] = [
   {
+    id: 'northwind-studio',
+    title: '웹 에이전시 사이트 (Northwind Studio)',
+    year: '26',
+    kind: 'personal',
+    org: '토이 프로젝트',
+    image: { src: '/images/work/cap_northwind.png', alt: 'Northwind Studio 메인 화면', width: 800, height: 382 },
+    demoUrl: 'https://northwind-studio-five.vercel.app/',
+    repoUrl: `${GH}/northwind-studio`,
+    skills: ['Nuxt 4 & TypeScript', 'Vue 3 Composition API', 'Pinia', 'CSS Variables'],
+    highlight: 'Nuxt 3 → 4 마이그레이션(app/ 구조), 탭·아코디언·모달 공통 컴포넌트와 WAI-ARIA 접근성 적용',
+  },
+  {
     id: 'b2b-saas',
     title: 'B2B SaaS 대시보드',
     year: '26',
