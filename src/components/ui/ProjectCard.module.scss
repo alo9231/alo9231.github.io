@@ -1,13 +1,21 @@
 @use '@/styles/variables' as *;
 @use '@/styles/mixins' as *;
 
-// 지그재그 배치를 위한 카드별 여백 (4개 주기로 반복)
+// 지그재그 배치를 위한 카드별 여백 (4개 주기로 반복, 데스크톱 전용)
 $offsets: (50px, 0, 100px, 50px);
 
+// 카드 간격은 CSS 변수 두 개로 계산
+// --panel-drop : 유리 판이 카드 아래로 삐져나오는 길이
+// --card-gap   : 유리 판 끝 ~ 다음 카드 사이의 실제 빈 공간
+// → padding-bottom = drop + gap 이라서, 카드 높이와 상관없이 간격이 항상 일정함
 .item {
+  --panel-shift: 30px; // 유리 판이 카드 옆으로 비켜나는 거리 (+ 오른쪽 / - 왼쪽)
+  --panel-drop: 60px;
+  --card-gap: 60px;
+
   display: flex;
   width: 100%;
-  padding-bottom: 120px;
+  padding-bottom: calc(var(--panel-drop) + var(--card-gap));
   opacity: 0;
   transform: translateY(30px);
   transition:
@@ -21,6 +29,10 @@ $offsets: (50px, 0, 100px, 50px);
   &[data-align='right'] {
     justify-content: flex-end;
   }
+  // 마지막 카드는 아래 간격 없이 유리 판 길이만큼만 (섹션 하단 여백과 겹치지 않게)
+  &:last-child {
+    padding-bottom: var(--panel-drop);
+  }
 
   @for $i from 1 through 4 {
     &:nth-child(4n + #{$i}) .card {
@@ -32,16 +44,27 @@ $offsets: (50px, 0, 100px, 50px);
     }
   }
 
+  // 태블릿 · 모바일 : 카드를 좌우 끝에 번갈아 붙이는 지그재그
+  // 유리 판은 항상 화면 안쪽(빈 공간 쪽)으로 비켜나게 해서 잘리지 않게 함
   @include down(lg) {
-    padding-bottom: 100px;
-  }
-  @include down(md) {
-    padding-bottom: 60px;
+    --panel-shift: 24px;
+    --panel-drop: 40px;
+    --card-gap: 56px;
+
     &[data-align='right'] {
-      justify-content: flex-start;
+      --panel-shift: -24px;
     }
     &:nth-child(n) .card {
-      margin: 0 5%;
+      margin: 0;
+    }
+  }
+  @include down(md) {
+    --panel-shift: 14px;
+    --panel-drop: 24px;
+    --card-gap: 40px;
+
+    &[data-align='right'] {
+      --panel-shift: -14px;
     }
   }
 }
@@ -54,10 +77,10 @@ $offsets: (50px, 0, 100px, 50px);
   &::after {
     position: absolute;
     top: 20%;
-    left: 30px;
+    bottom: calc(var(--panel-drop) * -1); // 카드 아래로 정해진 길이만큼만 내려옴
+    left: var(--panel-shift);
     z-index: -1;
     width: 100%;
-    height: 90%;
     pointer-events: none;
     content: '';
     background-color: hsl(0deg 0% 92% / 50%);
@@ -71,10 +94,14 @@ $offsets: (50px, 0, 100px, 50px);
   }
 
   @include down(lg) {
-    width: 80%;
+    width: 82%;
   }
   @include down(md) {
-    width: 90%;
+    width: 88%;
+
+    &::after {
+      border-radius: 1.25rem;
+    }
   }
 }
 
