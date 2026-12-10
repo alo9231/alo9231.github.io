@@ -201,3 +201,14 @@ $offsets: (50px, 0, 100px, 50px);
     box-shadow: 3px 3px 10px 0 rgb(47 46 44 / 18%);
   }
 }
+
+// 버전별 코드 버튼의 버전 이름 (예: 코드 보기 [Zustand])
+.version {
+  padding: 1px 6px;
+  font-size: 0.75em;
+  font-weight: 700;
+  line-height: 1.4;
+  color: $color-primary;
+  background-color: hsl(230deg 24% 51% / 10%);
+  border-radius: 6px;
+}

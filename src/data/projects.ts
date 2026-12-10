@@ -39,8 +39,11 @@ export const PROJECTS: Project[] = [
     org: '토이 프로젝트',
     image: { src: '/images/work/cap_totalshop.png', alt: '쇼핑몰 상품 목록 화면', width: 1757, height: 903 },
     demoUrl: 'https://my-goods-store.vercel.app/',
-    repoUrl: `${GH}/my-goods-store`,
-    skills: ['Next.js & TypeScript', 'Zustand', 'Axios', 'GSAP', 'Tailwind CSS'],
+    repoLinks: [
+      { label: 'Zustand', url: `${GH}/my-goods-store` },
+      { label: 'RTK', url: `${GH}/my-goods-store/tree/refactor/zustand-to-rtk` },
+    ],
+    skills: ['Next.js & TypeScript', 'Zustand / Redux Toolkit', 'Axios', 'GSAP', 'Tailwind CSS'],
     highlight: 'persist로 장바구니 유지, Axios 인터셉터 전역 로딩 처리',
   },
   {

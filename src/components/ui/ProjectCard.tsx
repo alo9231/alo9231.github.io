@@ -13,8 +13,11 @@ interface ProjectCardProps {
 
 export default function ProjectCard({ project, align }: ProjectCardProps) {
   const [ref, active] = useReveal<HTMLLIElement>('0px 0px -30% 0px');
-  const { title, year, org, image, demoUrl, repoUrl, skills, highlight, note, kind } = project;
-  const thumbHref = demoUrl ?? repoUrl;
+  const { title, year, org, image, demoUrl, repoUrl, repoLinks, skills, highlight, note, kind } = project;
+
+  // repoLinks가 있으면 버전별 버튼, 없으면 기존처럼 repoUrl 버튼 하나
+  const repos = repoLinks ?? (repoUrl ? [{ label: '', url: repoUrl }] : []);
+  const thumbHref = demoUrl ?? repos[0]?.url;
 
   const thumb = (
     <Image
@@ -68,13 +71,17 @@ export default function ProjectCard({ project, align }: ProjectCardProps) {
                 사이트 보기<span className="blind">: {title} (새 창)</span>
               </a>
             )}
-            {repoUrl && (
-              <a href={repoUrl} className={styles.link} target="_blank" rel="noopener noreferrer">
+            {repos.map(({ label, url }) => (
+              <a key={url} href={url} className={styles.link} target="_blank" rel="noopener noreferrer">
                 코드 보기
+                {label && <span className={styles.version}>{label}</span>}
                 <Image src="/images/ico_github.png" alt="" width={20} height={20} />
-                <span className="blind">: {title} GitHub (새 창)</span>
+                <span className="blind">
+                  : {title}
+                  {label && ` ${label} 버전`} GitHub (새 창)
+                </span>
               </a>
-            )}
+            ))}
           </div>
         </div>
       </article>
